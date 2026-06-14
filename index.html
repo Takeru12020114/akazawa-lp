@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- レスポンシブ対応：スマートフォンやタブレットなど各端末の画面幅に合わせた表示調整 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO（検索エンジン最適化）設定 -->
+  <title>麺 あかざわ | 和食屋が本気で向き合った、出汁のラーメン</title>
+  <meta name="description" content="山梨県南アルプス市「fumotto南アルプス」E棟2階にあるラーメン店「麺 あかざわ」の公式サイト。長年和食を極めた店主が、厳選した鰹節や煮干しから引いた極上の“出汁（だし）”にこだわり抜いたラーメンをお届けします。">
+
+  <!-- OGP（SNSでシェアされた時の表示）設定 -->
+  <meta property="og:title" content="麺 あかざわ | 和食屋が本気で向き合った、出汁のラーメン">
+  <meta property="og:description" content="山梨県南アルプス市「fumotto南アルプス」E棟2階。和食の基本である“出汁（だし）”にこだわり抜いたラーメン店。">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- ファビコン（タブのアイコン）の仮指定 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+
+  <!-- 
+    LCP（最も大きなメイン画像の表示速度）の最適化：
+    CSSで背景画像として読み込むヒーロー画像を、HTMLの解析段階で超優先的（fetchpriority="high"）に
+    事前読み込み（プリロード）させ、表示ラグを極限まで減らします。
+  -->
+  <link rel="preload" href="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=1600&q=80" as="image" fetchpriority="high">
+
+  <!-- スタイルシートの読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+     ヘッダーエリア（共通ナビゲーション）
+     ========================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      
+      <!-- 店舗ロゴエリア -->
+      <div class="logo-area">
+        <a href="#" id="header-logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>麺 あかざわ</span>
+        </a>
+      </div>
+
+      <!-- PC用ナビゲーションメニュー -->
+      <nav class="nav-menu" aria-label="PC用ナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#concept" id="nav-link-concept">コンセプト</a></li>
+          <li class="nav-item"><a href="#menu" id="nav-link-menu">お品書き</a></li>
+          <li class="nav-item"><a href="#info" id="nav-link-info">店舗情報</a></li>
+          <li class="nav-item"><a href="#access" id="nav-link-access">アクセス</a></li>
+        </ul>
+      </nav>
+
+      <!-- スマホ用ハンバーガーメニュー開閉ボタン（アクセシビリティ考慮） -->
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開閉する">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- スマホ用ドロワーメニュー -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="スマートフォン用ナビゲーション" aria-hidden="true">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item"><a href="#concept" id="mob-link-concept">コンセプト</a></li>
+          <li class="mobile-nav-item"><a href="#menu" id="mob-link-menu">お品書き</a></li>
+          <li class="mobile-nav-item"><a href="#info" id="mob-link-info">店舗情報</a></li>
+          <li class="mobile-nav-item"><a href="#access" id="mob-link-access">アクセス</a></li>
+        </ul>
+      </nav>
+
+      <!-- メニュー展開時の背景暗幕（オーバーレイ） -->
+      <div class="menu-overlay" id="menu-overlay"></div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+       ヒーローセクション（メインビジュアル ＆ キャッチコピー）
+       ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <!-- 背景画像（CSSのbackground-imageで表示されます） -->
+      <div class="hero-bg" aria-hidden="true"></div>
+      
+      <div class="hero-content">
+        <div class="hero-inner container">
+          <div class="hero-text-block">
+            <!-- ページの主たるテーマを伝える <h1> タグ（SEO的に重要） -->
+            <h1 class="hero-catch" id="hero-title">
+              和食屋が本気で向き合った、<br>出汁の一杯。
+            </h1>
+            <p class="hero-sub" id="hero-subtitle">
+              一口目から広がる、澄んだ旨み。<br>
+              「麺 あかざわ」は、和食の基本である“出汁”にこだわり、試行錯誤の末に生まれたラーメン店です。
+            </p>
+            <a href="#menu" class="hero-btn" id="hero-cta-btn">お品書きを見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       コンセプト紹介セクション
+       ========================================================================== -->
+    <section class="concept-section container" id="concept">
+      <div class="reveal-item">
+        <h2 class="section-title">コンセプト</h2>
+        
+        <div class="concept-grid">
+          
+          <!-- 左側：情緒的なイメージ画像 -->
+          <div class="concept-image-wrapper">
+            <!-- 
+              loading="lazy" を付与し、画面スクロールで近づくまで読み込みを遅延させます（パフォーマンス向上）。
+              fetchpriority="low" にすることで、他の重要な素材を邪魔しないようにします。
+            -->
+            <img src="https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&fit=crop&w=800&q=80" 
+                 alt="丁寧に引かれた温かく澄んだ黄金色の出汁スープ" 
+                 class="concept-img" 
+                 loading="lazy" 
+                 width="800" 
+                 height="450">
+          </div>
+
+          <!-- 右側：コンセプトテキスト -->
+          <div class="concept-text">
+            <h3 class="concept-lead">和食の技法で引き出す、究極のコクと香り</h3>
+            <p class="concept-body">
+              当店は、和食料理人が本気で取り組んだラーメン店です。<br>
+              素材の雑味を極限まで除き、一番美味しい瞬間だけを閉じ込めた「出汁」が主役。<br>
+              化学調味料に頼らず、厳選された鰹節や煮干し、地元の醤油が織りなす、体にしみわたる澄んだスープをご堪能ください。
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       おすすめメニューセクション（4品紹介）
+       ========================================================================== -->
+    <section class="menu-section" id="menu">
+      <div class="container reveal-item">
+        <h2 class="section-title">おすすめの四品</h2>
+        
+        <div class="menu-grid">
+          
+          <!-- メニュー1：かつお一番ダシ -->
+          <article class="menu-card" id="menu-item-katsuo">
+            <div class="menu-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=600&q=80" 
+                   alt="かつお一番ダシらーめん" 
+                   class="menu-img" 
+                   loading="lazy">
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <h3 class="menu-name">かつお一番ダシ</h3>
+                <span class="menu-price">¥1,180</span>
+              </div>
+              <p class="menu-desc">
+                厳選された極上本枯れ節から丁寧に引いた、香り高く透明感のある一番ダシ。一口飲むたびに豊かな和の風味が口いっぱいに広がります。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー2：淡麗煮干し -->
+          <article class="menu-card" id="menu-item-niboshi">
+            <div class="menu-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" 
+                   alt="淡麗煮干しらーめん" 
+                   class="menu-img" 
+                   loading="lazy">
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <h3 class="menu-name">淡麗煮干し</h3>
+                <span class="menu-price">¥1,220</span>
+              </div>
+              <p class="menu-desc">
+                厳選した煮干しを贅沢に使い、エグみや苦味を出さずに旨味だけを抽出した透き通るスープ。特製細麺との一体感が極上の味わいです。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー3：fumotto醤油らぁめん -->
+          <article class="menu-card" id="menu-item-shoyu">
+            <div class="menu-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80" 
+                   alt="fumotto醤油らぁめん" 
+                   class="menu-img" 
+                   loading="lazy">
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <h3 class="menu-name">fumotto醤油らぁめん</h3>
+                <span class="menu-price">¥960</span>
+              </div>
+              <p class="menu-desc">
+                山梨の清らかな水で仕込まれた醤油をベースに、コクのある鶏ガラと香り高い和出汁をブレンドした、どこか懐かしく深い余韻の醤油らぁめん。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー4：焼煮干し冷しそば -->
+          <article class="menu-card" id="menu-item-hiyashi">
+            <div class="menu-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=600&q=80" 
+                   alt="焼煮干し冷しそば" 
+                   class="menu-img" 
+                   loading="lazy">
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <h3 class="menu-name">焼煮干し冷しそば</h3>
+                <span class="menu-price">¥1,280</span>
+              </div>
+              <p class="menu-desc">
+                一度香ばしく焼き上げた煮干しから引いた特製出汁をキリッと冷やし、特製太麺と合わせました。すだちの清涼感が爽やかに香る一杯。
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       店舗情報 ＆ アクセス（Google Map）セクション
+       ========================================================================== -->
+    <section class="info-section container" id="info">
+      <div class="reveal-item">
+        <h2 class="section-title">店舗情報</h2>
+        
+        <div class="info-grid">
+          
+          <!-- 左側：店舗基本情報のテーブル -->
+          <div class="info-content">
+            <table class="info-table" id="shop-info-table">
+              <tbody>
+                <tr>
+                  <th scope="row">店名</th>
+                  <td>麺 あかざわ</td>
+                </tr>
+                <tr>
+                  <th scope="row">住所</th>
+                  <td>
+                    〒400-0336 山梨県南アルプス市十日市場1633-4<br>
+                    fumotto南アルプス E棟2階
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">営業時間</th>
+                  <td>
+                    11:00〜15:00
+                    <span class="info-note">※スープがなくなり次第終了となります。</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">定休日</th>
+                  <td>月曜日（祝日の場合は翌火曜日）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 右側：Google Maps埋め込み（アクセスマップ） -->
+          <div class="map-wrapper" id="access">
+            <!-- 
+              「fumotto南アルプス」付近を指すGoogleマップの埋め込み。
+              安全に遅延読み込み（loading="lazy"）を設定します。
+            -->
+            <iframe src="https://maps.google.com/maps?q=山梨県南アルプス市十日市場1633-4&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade" 
+                    title="麺 あかざわ 店舗地図（fumotto南アルプス）">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+     フッター（コピーライト ＆ SNSリンク）
+     ========================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>麺 あかざわ</span>
+    </div>
+    <p class="footer-subtitle">和食屋が本気で向き合った、出汁の一杯。</p>
+
+    <!-- SNSアイコンリンクエリア -->
+    <div class="sns-links">
+      <!-- Instagram -->
+      <a href="#" class="sns-link" aria-label="麺 あかざわ 公式Instagram" target="_blank" rel="noopener noreferrer" id="sns-link-instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.305a1.02 1.02 0 1 0 0 2.04 1.02 1.02 0 0 0 0-2.04zm-4.271 3.56a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm0 1.442a2.308 2.308 0 1 1 0 4.616 2.308 2.308 0 0 1 0-4.616z"/>
+        </svg>
+      </a>
+      <!-- X (旧Twitter) -->
+      <a href="#" class="sns-link" aria-label="麺 あかざわ 公式X" target="_blank" rel="noopener noreferrer" id="sns-link-x">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="copyright">&copy; 2026 麺 あかざわ. All rights reserved.</p>
+  </footer>
+
+  <!-- 挙動制御用のスクリプト -->
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,882 @@
+/* ==========================================================================
+   Google Fonts の読み込み
+   高級感のある和風の明朝体「Noto Serif JP」を使用します。
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&display=swap');
+
+/* ==========================================================================
+   デザインシステム（変数定義）
+   ========================================================================== */
+:root {
+  /* 指定された和モダン配色 */
+  --color-bg: #F7F1E5;      /* 生成り（きなり）：ページ全体の背景色 */
+  --color-primary: #1F2A44; /* 濃紺（のうこん）：重要な要素、ヘッダー、主要ボタン */
+  --color-text: #1C1C1C;    /* 墨黒（すみくろ）：可読性の高い本文用テキスト */
+  --color-accent: #C8A45D;  /* 淡い金（あわいきん）：飾り罫線やホバー時のアクセント */
+  --color-white: #FFFFFF;   /* 白：メニューのカード背景やコントラスト用 */
+
+  /* フォントの設定 */
+  --font-serif: 'Noto Serif JP', -apple-system, BlinkMacSystemFont, "BIZ UDMincho", "Hiragino Mincho ProN", serif;
+
+  /* 余白の共通設定 */
+  --section-padding-mobile: 60px 20px;
+  --section-padding-desktop: 100px 40px;
+}
+
+/* ==========================================================================
+   リセットCSS & 基本設定
+   ブラウザごとの標準的な余白のズレなどを統一します。
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box; /* 要素のサイズに枠線や余白を含める設定 */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* ページ内リンクをクリックしたときに滑らかにスクロールさせる設定 */
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.8; /* 行間を広めに取って読みやすくする */
+  font-feature-settings: "palt"; /* 文字詰め機能。明朝体の表示が美しくなります */
+  overflow-x: hidden; /* スマホなどで横揺れ（横スクロール）が発生するのを防止 */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease; /* アニメーションの変化を滑らかにする */
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+li {
+  list-style: none; /* リストの箇条書きの黒丸「●」を消す */
+}
+
+/* ==========================================================================
+   共通コンポーネント（セクションタイトルなど）
+   ========================================================================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 上品なセクションタイトル */
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 50px;
+  position: relative;
+  letter-spacing: 0.2em; /* 文字と文字の間隔を広げて高級感を演出 */
+}
+
+/* タイトルの下にある上品な金の飾り線 */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: var(--color-accent);
+  margin: 15px auto 0;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.4rem;
+    margin-bottom: 70px;
+  }
+}
+
+/* ==========================================================================
+   スクロール駆動アニメーション（最新CSS機能）
+   画面をスクロールして要素が表示された時に、ふわっと浮き上がる演出を行います。
+   ========================================================================== */
+.reveal-item {
+  /* 初期状態は透明度0（見えない）、少し下に配置 */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ブラウザが最新のスクロール駆動アニメーションに対応している場合 */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal-item {
+    /* スクロールに合わせてアニメーションをトリガーする設定 */
+    animation: fade-up linear both;
+    animation-timeline: view();
+    /* 要素が画面下部から入ってきて、35%の高さに到達するまでにアニメーションを完了させる */
+    animation-range: entry 10% entry 35%;
+  }
+}
+
+/* JSによるフォールバック（非対応ブラウザ用）が適用された場合のCSSクラス */
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 視覚効果を軽減したい（OSの設定でアニメーションをオフにしている）ユーザーへの配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .reveal-item.is-visible {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   ヘッダーセクション（レスポンシブ対応）
+   ========================================================================== */
+.site-header {
+  position: fixed; /* 画面上部に固定 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: rgba(247, 241, 229, 0.95); /* 生成りをベースにした半透明背景 */
+  border-bottom: 1px solid rgba(200, 164, 93, 0.2); /* 淡い金の透明感ある下線 */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* スクロールした時にヘッダーに影をつけるためのクラス */
+.site-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-area a {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 和風ロゴマーク（シンボル）の擬似デザイン */
+.logo-mark {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-accent);
+  display: inline-block;
+  transform: rotate(45deg); /* ひし形にする */
+  position: relative;
+}
+
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background-color: var(--color-primary);
+}
+
+/* ナビゲーション（PC用） */
+.nav-menu {
+  display: none; /* スマホサイズでは一旦非表示 */
+}
+
+@media (min-width: 768px) {
+  .nav-menu {
+    display: block;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-item a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    position: relative;
+    padding: 5px 0;
+  }
+
+  /* ホバーした時に下から金色の細い線が伸びるアニメーション */
+  .nav-item a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-item a:hover::after {
+    width: 100%;
+  }
+}
+
+/* スマホ用ハンバーガーメニューボタン */
+.menu-toggle {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 24px;
+  position: relative;
+  z-index: 110;
+}
+
+.menu-toggle span {
+  display: block;
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-primary);
+  transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 0px; }
+.menu-toggle span:nth-child(2) { top: 11px; }
+.menu-toggle span:nth-child(3) { top: 22px; }
+
+/* ハンバーガーメニューが開いたときのボタンの形状変化 */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 11px;
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 11px;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* スマホ用ドロワーメニュー */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -100%; /* 初期状態は画面外の右側に隠す */
+  width: 80%;
+  max-width: 300px;
+  height: 100vh;
+  background-color: var(--color-bg);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  padding: 100px 30px 40px;
+  transition: right 0.4s ease;
+  z-index: 105;
+  border-left: 1px solid rgba(200, 164, 93, 0.2);
+}
+
+.mobile-nav.active {
+  right: 0; /* 画面内に引き出す */
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.mobile-nav-item a {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  display: block;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.1);
+  padding-bottom: 10px;
+}
+
+/* メニュー展開時の背景マスク（オーバーレイ） */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(28, 28, 28, 0.5);
+  backdrop-filter: blur(4px); /* 背景をボカすモダンな表現 */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 101;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   ヒーローセクション（メインビジュアル）
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  background-color: var(--color-primary);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* メインビジュアルの背景画像。少し暗めのフィルターをかけて文字を読みやすくします */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(31, 42, 68, 0.4), rgba(28, 28, 28, 0.7)),
+                    url('https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transform: scale(1.05);
+  animation: zoom-out-slow 15s ease-out forwards; /* じわじわとズームアウトする演出 */
+}
+
+@keyframes zoom-out-slow {
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--color-white);
+  padding: 0 20px;
+  width: 100%;
+}
+
+.hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* 「和食屋が本気で向き合った、出汁の一杯。」の縦書き風表現（PC） */
+.hero-catch {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.3em;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: var(--color-white);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.15em;
+  color: var(--color-bg);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  margin: 0 auto 40px;
+}
+
+.hero-btn {
+  display: inline-block;
+  border: 1px solid var(--color-accent);
+  color: var(--color-white);
+  padding: 12px 35px;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  background-color: rgba(31, 42, 68, 0.4);
+  transition: all 0.4s ease;
+  backdrop-filter: blur(5px);
+}
+
+.hero-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  border-color: var(--color-accent);
+}
+
+/* PCサイズでの縦書き風ダイナミックレイアウト */
+@media (min-width: 768px) {
+  .hero-inner {
+    text-align: left;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+  }
+
+  .hero-text-block {
+    max-width: 600px;
+  }
+
+  .hero-catch {
+    font-size: 3.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   コンセプト紹介セクション
+   ========================================================================== */
+.concept-section {
+  padding: var(--section-padding-mobile);
+  background-color: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.concept-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.concept-image-wrapper {
+  position: relative;
+  border: 1px solid var(--color-accent);
+  padding: 10px;
+  background-color: var(--color-bg);
+}
+
+.concept-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover; /* 画像の比率を保ったまま領域を埋める */
+}
+
+/* 画像にかぶる和風の金の飾り角 */
+.concept-image-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+
+.concept-image-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  border-bottom: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+
+.concept-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.concept-lead {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 25px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+}
+
+.concept-body {
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 2;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+@media (min-width: 768px) {
+  .concept-section {
+    padding: var(--section-padding-desktop);
+  }
+
+  .concept-grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .concept-image-wrapper,
+  .concept-text {
+    flex: 1; /* 左右対称の幅にする */
+  }
+
+  .concept-img {
+    height: 450px;
+  }
+
+  .concept-lead {
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================================================================
+   おすすめメニューセクション
+   ========================================================================== */
+.menu-section {
+  padding: var(--section-padding-mobile);
+  background-color: var(--color-white); /* 背景を白にしてセクション間を際立たせる */
+  border-top: 1px solid rgba(200, 164, 93, 0.2);
+  border-bottom: 1px solid rgba(200, 164, 93, 0.2);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* スマホは1列 */
+  gap: 40px;
+}
+
+.menu-card {
+  background-color: var(--color-bg);
+  border: 1px solid rgba(200, 164, 93, 0.15);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px); /* 少し上に持ち上げる */
+  box-shadow: 0 10px 30px rgba(31, 42, 68, 0.08);
+  border-color: var(--color-accent);
+}
+
+.menu-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.menu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.menu-card:hover .menu-img {
+  transform: scale(1.05); /* ホバー時に画像を少しズーム */
+}
+
+/* 高級感を演出する写真上の金色のオーバーレイ線 */
+.menu-img-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(200, 164, 93, 0.2);
+  margin: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  pointer-events: none;
+}
+
+.menu-info {
+  padding: 25px;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 15px;
+  border-bottom: 1px dotted var(--color-accent); /* 品名と価格の間の点線 */
+  padding-bottom: 10px;
+}
+
+.menu-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+}
+
+.menu-price {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  white-space: nowrap; /* 価格が途中で改行するのを防ぐ */
+}
+
+.menu-desc {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+@media (min-width: 600px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr); /* 画面幅が中程度なら2列 */
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-section {
+    padding: var(--section-padding-desktop);
+  }
+  
+  .menu-grid {
+    gap: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* PC大画面でも美しく収まるように最大幅とグリッド調整 */
+  .menu-img-wrapper {
+    height: 250px;
+  }
+}
+
+/* ==========================================================================
+   店舗情報 ＆ アクセス セクション
+   ========================================================================== */
+.info-section {
+  padding: var(--section-padding-mobile);
+  background-color: var(--color-bg);
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 和モダンな店舗詳細テーブル */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table tr {
+  border-bottom: 1px solid rgba(200, 164, 93, 0.2);
+}
+
+.info-table tr:last-child {
+  border-bottom: none;
+}
+
+.info-table th,
+.info-table td {
+  padding: 18px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.info-table th {
+  font-weight: 500;
+  color: var(--color-primary);
+  width: 120px;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.info-table td {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  font-weight: 300;
+}
+
+/* 注意書き（スープがなくなり次第終了）の強調表現 */
+.info-note {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  display: block;
+  margin-top: 5px;
+}
+
+/* アクセスマップ（Google Map）エリア */
+.map-wrapper {
+  position: relative;
+  border: 1px solid var(--color-accent);
+  padding: 10px;
+  background-color: var(--color-white);
+  height: 300px;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* マップの飾り角 */
+.map-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+
+.map-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  border-bottom: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .info-section {
+    padding: var(--section-padding-desktop);
+  }
+
+  .info-grid {
+    flex-direction: row;
+    gap: 60px;
+  }
+
+  .info-content,
+  .map-wrapper {
+    flex: 1; /* 左右で幅を1:1に分割 */
+  }
+
+  .map-wrapper {
+    height: 400px;
+  }
+
+  .info-table th {
+    width: 150px;
+  }
+}
+
+/* ==========================================================================
+   フッター
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 50px 20px 30px;
+  border-top: 1px solid var(--color-accent);
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+  color: var(--color-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 30px;
+}
+
+/* SNSリンクの並び */
+.sns-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.sns-link {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(200, 164, 93, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: var(--color-white);
+}
+
+.sns-link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* コピーライト表示 */
+.copyright {
+  font-size: 0.75rem;
+  color: rgba(247, 241, 229, 0.6);
+  letter-spacing: 0.05em;
+  border-top: 1px solid rgba(247, 241, 229, 0.1);
+  padding-top: 25px;
+  max-width: 600px;
+  margin: 0 auto;
+}
